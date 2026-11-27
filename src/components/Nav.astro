@@ -1,0 +1,22 @@
+---
+import Logo from './Logo.astro';
+import { nav } from '../data/site';
+---
+<header class="nav">
+  <div class="container nav__inner">
+    <Logo variant="dark" />
+    <nav class="nav__links">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <a href="#contact" class="btn btn--primary nav__cta">Start a Systems Audit</a>
+  </div>
+</header>
+
+<style>
+  .nav { padding: 20px 0; }
+  .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .nav__links { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 500; color: var(--grey); }
+  .nav__links a:hover { color: var(--text-dark); }
+  .nav__cta { padding: 10px 18px; font-size: 13px; white-space: nowrap; }
+  @media (max-width: 760px) { .nav__links { display: none; } }
+</style>

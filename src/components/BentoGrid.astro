@@ -1,0 +1,169 @@
+---
+import { valueAdd, stats, fit, process, contact } from '../data/site';
+---
+<section class="bento container" id="approach">
+  <div class="bento__card bento__card--value">
+    <h2>Why Mekhane</h2>
+    <p class="bento__sub">What "audit-ready operations" actually means.</p>
+    <div class="bento__value-grid">
+      {valueAdd.map((item) => (
+        <div class="bento__value-item">
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="bento__card bento__card--stats">
+    <p class="eyebrow">By the Numbers</p>
+    <div class="bento__stat-list">
+      {stats.map((s) => (
+        <div class="bento__stat-row">
+          <span class="bento__stat-value">{s.value}</span>
+          <span class="bento__stat-label">{s.label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="bento__card bento__card--fit" id="fit">
+    <h2>Who We Work With</h2>
+    <p class="bento__sub">{fit.intro}</p>
+    <ul class="bento__fit-list">
+      {fit.items.map((item) => (
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L19 7" stroke="#17181a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="bento__card bento__card--cta">
+    <p class="bento__cta-label">Not sure if this is a systems problem?</p>
+    <a href="#contact" class="bento__cta-link">Find out &rarr;</a>
+  </div>
+
+  <div class="bento__card bento__card--process" id="process">
+    <h2>{process.heading}</h2>
+    <div class="bento__process-row">
+      {process.steps.map((step) => (
+        <div class="bento__process-item">
+          <span class="bento__process-num">{step.step}</span>
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="bento__card bento__card--contact" id="contact">
+    <div class="bento__contact-intro">
+      <h2>{contact.heading}</h2>
+      <p class="bento__sub">{contact.body}</p>
+      <p class="bento__contact-note">{contact.formNote}</p>
+    </div>
+    <form class="bento__form" name="contact" method="POST" data-netlify="true">
+      <input type="hidden" name="form-name" value="contact" />
+      <label><span>Name</span><input type="text" name="name" required /></label>
+      <label><span>Email</span><input type="email" name="email" required /></label>
+      <label><span>Company</span><input type="text" name="company" /></label>
+      <label><span>Where does it keep breaking?</span><textarea name="message" rows="3"></textarea></label>
+      <button type="submit" class="btn btn--primary">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .bento {
+    padding: 8px 24px 80px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+      "value value stats fit"
+      "value value cta   fit"
+      "process process process process"
+      "contact contact contact contact";
+    gap: 16px;
+  }
+  .bento__card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+  }
+  .bento__card h2 { font-size: 21px; margin-bottom: 8px; }
+  .bento__sub { font-size: 13.5px; color: var(--grey); line-height: 1.6; margin-bottom: 20px; }
+
+  .bento__card--value { grid-area: value; }
+  .bento__value-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .bento__value-item h3 { font-size: 14.5px; margin-bottom: 6px; }
+  .bento__value-item p { font-size: 12.5px; color: var(--grey); line-height: 1.55; }
+
+  .bento__card--stats { grid-area: stats; background: var(--ink); border-color: var(--ink); }
+  .bento__card--stats .eyebrow { background: var(--amber); color: var(--ink); margin-bottom: 20px; }
+  .bento__stat-list { display: flex; flex-direction: column; gap: 18px; }
+  .bento__stat-value { display: block; font-family: var(--font-head); font-weight: 800; font-size: 24px; color: var(--amber); }
+  .bento__stat-label { font-size: 11.5px; color: rgba(247, 246, 243, 0.6); line-height: 1.4; }
+
+  .bento__card--fit { grid-area: fit; }
+  .bento__fit-list { display: flex; flex-direction: column; gap: 13px; }
+  .bento__fit-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; line-height: 1.5; }
+  .bento__fit-list svg { flex-shrink: 0; margin-top: 3px; }
+
+  .bento__card--cta {
+    grid-area: cta;
+    background: var(--amber);
+    border-color: var(--amber);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+  .bento__cta-label { font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+  .bento__cta-link { font-family: var(--font-head); font-weight: 700; font-size: 14px; }
+
+  .bento__card--process { grid-area: process; }
+  .bento__process-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 20px; }
+  .bento__process-num { font-family: var(--font-mono); font-size: 12px; color: var(--grey); }
+  .bento__process-item h3 { font-size: 14.5px; margin: 8px 0 6px; }
+  .bento__process-item p { font-size: 12px; color: var(--grey); line-height: 1.55; }
+
+  .bento__card--contact {
+    grid-area: contact;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .bento__contact-note { font-size: 12px; color: var(--grey); }
+  .bento__form { display: flex; flex-direction: column; gap: 14px; }
+  .bento__form label { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--grey); }
+  .bento__form input, .bento__form textarea {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 11px 13px;
+    color: var(--text-dark);
+    font-family: var(--font-body);
+    font-size: 14px;
+  }
+  .bento__form input:focus, .bento__form textarea:focus { outline: none; border-color: var(--ink); }
+  .bento__form button { margin-top: 4px; align-self: flex-start; }
+
+  @media (max-width: 960px) {
+    .bento {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "value"
+        "stats"
+        "fit"
+        "cta"
+        "process"
+        "contact";
+    }
+    .bento__value-grid { grid-template-columns: 1fr; }
+    .bento__process-row { grid-template-columns: 1fr 1fr; }
+    .bento__card--contact { grid-template-columns: 1fr; }
+  }
+</style>
